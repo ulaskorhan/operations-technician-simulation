@@ -16,6 +16,27 @@ Every exercise follows the same loop that a real 24/7 operations shift uses:
 > Results, findings and lessons learned are written by me after I run each exercise.
 > Anything marked `TODO` has not been done yet.
 
+## Minimal architecture
+
+The minimal architecture used in this lab is as follows:
+
+![Minimal architecture of the lab](docs/images/architecture.svg)
+
+| Layer | What it is | Job |
+|-------|------------|-----|
+| Internet and home router | The ISP connection | NAT and firewall between my home network and the internet |
+| Hypervisor | VMware Workstation on a Windows PC (main lab), Multipass on my Mac (second lab) | Runs the servers as virtual machines |
+| NAT gateway | VMware NAT `192.168.182.2` / Multipass NAT `192.168.252.0/24` | Router and firewall boundary: the VMs can reach out, nothing from outside can connect in |
+| Lab network | VMnet8 `192.168.182.0/24` | One flat subnet that all lab servers share |
+| Identity and DNS | DC01 | Active Directory and DNS for `lab.local`. All clients use it for DNS |
+| Servers | OPS-LNX01, OPS-LNX02 (Ubuntu), WS01 (Windows client) | Where the faults are injected and fixed |
+| Logging | SPLUNK01 | Receives logs on port 9997 |
+| Host firewalls | Windows Defender Firewall, ufw (off by default on Ubuntu) | The second firewall layer, on each server |
+
+This is the design of the lab. What has actually been built and run so far is recorded in the
+[lab journal](docs/lab-journal.md): in November 2026 the Linux scenarios, Ansible, the log searches and
+k3s ran on `ops-lnx01` in Multipass on my Mac, because the VMware VMs were too slow on my laptop.
+
 ## Lab topology
 
 All machines run in VMware Workstation on one Windows PC, on the NAT network (VMnet8).
