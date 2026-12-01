@@ -1,100 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Helvetica, Arial, sans-serif">
-  <title>Operations Technician Simulation - minimal architecture</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 730" width="1000" height="730" font-family="Helvetica, Arial, sans-serif">
+  <title>Operations Technician Simulation - network topology</title>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
-    </marker>
+    <!-- Icons in Packet Tracer style. Each is drawn around (0,0). -->
+    <g id="cloud">
+      <path d="M-60,20 a22,22 0 0 1 4,-38 a28,28 0 0 1 48,-14 a26,26 0 0 1 44,6 a22,22 0 0 1 22,30 a16,16 0 0 1 -8,16 z" fill="#dfe9f5" stroke="#7d93ad" stroke-width="1.5"/>
+    </g>
+    <g id="router">
+      <path d="M-28,-6 v14 a28,9 0 0 0 56,0 v-14" fill="#2f6db5"/>
+      <ellipse cx="0" cy="-6" rx="28" ry="9" fill="#6aa5e6"/>
+      <path d="M-15,-6 h30 M-15,-6 l6,-3 M-15,-6 l6,3 M15,-6 l-6,-3 M15,-6 l-6,3" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="firewall">
+      <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#c9473f"/>
+      <path d="M-26,-6 h52 M-26,5 h52 M-9,-17 v11 M9,-17 v11 M0,-6 v11 M-18,-6 v11 M18,-6 v11 M-9,5 v12 M9,5 v12" stroke="#f3d3cf" stroke-width="1.3"/>
+    </g>
+    <g id="switch">
+      <rect x="-62" y="-15" width="124" height="30" rx="4" fill="#2f6db5"/>
+      <rect x="-62" y="-15" width="124" height="8" rx="4" fill="#6aa5e6"/>
+      <path d="M-30,4 h22 M-30,4 l5,-3 M-30,4 l5,3 M8,4 h22 M30,4 l-5,-3 M30,4 l-5,3" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="server">
+      <rect x="-18" y="-28" width="36" height="56" rx="3" fill="#4b5b6c"/>
+      <rect x="-12" y="-21" width="24" height="5" fill="#8fa3b8"/>
+      <rect x="-12" y="-12" width="24" height="5" fill="#8fa3b8"/>
+      <rect x="-12" y="-3" width="24" height="5" fill="#8fa3b8"/>
+      <circle cx="9" cy="18" r="2.5" fill="#5fd35f"/>
+    </g>
+    <g id="pc">
+      <rect x="-25" y="-24" width="50" height="34" rx="3" fill="#4b5b6c"/>
+      <rect x="-20" y="-19" width="40" height="24" fill="#a9cdf0"/>
+      <rect x="-5" y="10" width="10" height="8" fill="#4b5b6c"/>
+      <rect x="-16" y="18" width="32" height="5" rx="2" fill="#4b5b6c"/>
+    </g>
   </defs>
 
-  <!-- white background so the picture also reads in GitHub dark mode -->
-  <rect x="0" y="0" width="960" height="640" rx="12" fill="#ffffff"/>
+  <!-- white background so it also reads in GitHub dark mode -->
+  <rect x="0" y="0" width="1000" height="730" rx="12" fill="#ffffff"/>
 
-  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">Operations Technician Simulation – minimal architecture</text>
+  <text x="500" y="26" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">Operations Technician Simulation – network topology</text>
+  <text x="500" y="44" text-anchor="middle" font-size="11.5" fill="#666">Logical view in Packet Tracer style. VMware and Multipass provide the firewall, router and switch as virtual devices.</text>
 
-  <!-- Internet and home router -->
-  <rect x="380" y="52" width="200" height="40" rx="20" fill="#eef2f7" stroke="#8a99ad"/>
-  <text x="480" y="77" text-anchor="middle" font-size="14" fill="#222">Internet</text>
-  <line x1="480" y1="92" x2="480" y2="116" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <rect x="360" y="118" width="240" height="44" rx="6" fill="#eef2f7" stroke="#8a99ad"/>
-  <text x="480" y="137" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">Home router</text>
-  <text x="480" y="153" text-anchor="middle" font-size="11" fill="#444">NAT + firewall to the ISP</text>
-  <line x1="420" y1="162" x2="320" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="560" y1="162" x2="760" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- ================= cables (drawn first, under the icons) ================= -->
+  <g stroke="#222" stroke-width="1.6" fill="none">
+    <line x1="500" y1="108" x2="500" y2="152"/>            <!-- internet - home router -->
+    <polyline points="472,166 200,166 200,283"/>           <!-- home router - VMware firewall -->
+    <polyline points="528,166 760,166 760,283"/>           <!-- home router - Multipass firewall -->
+    <line x1="226" y1="300" x2="302" y2="300"/>           <!-- VMware firewall - router -->
+    <line x1="330" y1="316" x2="330" y2="411"/>           <!-- router - switch -->
+    <line x1="290" y1="440" x2="90" y2="516"/>            <!-- switch - DC01 -->
+    <line x1="310" y1="440" x2="210" y2="516"/>           <!-- switch - SPLUNK01 -->
+    <line x1="330" y1="440" x2="330" y2="520"/>           <!-- switch - WS01 -->
+    <line x1="350" y1="440" x2="450" y2="516"/>           <!-- switch - OPS-LNX01 -->
+    <line x1="370" y1="440" x2="570" y2="516"/>           <!-- switch - OPS-LNX02 -->
+    <line x1="786" y1="300" x2="842" y2="300"/>           <!-- Multipass firewall - router -->
+    <line x1="870" y1="316" x2="870" y2="516"/>           <!-- Multipass router - ops-lnx01 -->
+  </g>
 
-  <!-- ============ Left: Windows PC with VMware ============ -->
-  <rect x="20" y="192" width="600" height="420" rx="10" fill="#f7f9fc" stroke="#1f4e79" stroke-width="1.5"/>
-  <text x="36" y="216" font-size="15" font-weight="bold" fill="#1f4e79">Windows PC – VMware Workstation</text>
+  <!-- ================= internet and home router ================= -->
+  <use xlink:href="#cloud" x="500" y="92"/>
+  <text x="500" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">Internet</text>
 
-  <rect x="40" y="228" width="560" height="54" rx="6" fill="#fff4e5" stroke="#c77700"/>
-  <text x="56" y="250" font-size="13" font-weight="bold" fill="#222">VMware NAT gateway 192.168.182.2 = router and firewall boundary</text>
-  <text x="56" y="270" font-size="11.5" fill="#444">VMs can reach out; nothing from outside can connect in. Also DHCP (.254) and a DNS proxy.</text>
+  <use xlink:href="#router" x="500" y="164"/>
+  <text x="540" y="140" font-size="12.5" font-weight="bold" fill="#222">Home router (Wi-Fi)</text>
+  <text x="540" y="154" font-size="11" fill="#444">192.168.68.1 · NAT + firewall to the ISP</text>
 
-  <text x="40" y="306" font-size="12.5" font-weight="bold" fill="#333">Lab network VMnet8 – 192.168.182.0/24</text>
+  <!-- ================= left: Windows PC with VMware ================= -->
+  <rect x="20" y="222" width="660" height="450" rx="10" fill="none" stroke="#1f4e79" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="236" y="244" font-size="14" font-weight="bold" fill="#1f4e79">Windows PC – VMware Workstation (main lab)</text>
 
-  <!-- row 1 -->
-  <rect x="40" y="316" width="175" height="104" rx="6" fill="#ffffff" stroke="#1f4e79"/>
-  <text x="52" y="337" font-size="13" font-weight="bold" fill="#1f4e79">DC01  .10</text>
-  <text x="52" y="356" font-size="11" fill="#333">Windows Server 2022</text>
-  <text x="52" y="372" font-size="11" fill="#333">AD DS + DNS (lab.local)</text>
-  <text x="52" y="404" font-size="10" fill="#777">FW: Windows Defender Firewall</text>
+  <use xlink:href="#firewall" x="200" y="300"/>
+  <text x="200" y="334" text-anchor="middle" font-size="11" fill="#444">NAT boundary</text>
+  <text x="200" y="348" text-anchor="middle" font-size="10" fill="#777">nothing from outside gets in</text>
 
-  <rect x="232" y="316" width="175" height="104" rx="6" fill="#ffffff" stroke="#1f4e79"/>
-  <text x="244" y="337" font-size="13" font-weight="bold" fill="#1f4e79">SPLUNK01  .20</text>
-  <text x="244" y="356" font-size="11" fill="#333">Windows Server 2022</text>
-  <text x="244" y="372" font-size="11" fill="#333">Splunk, receives on :9997</text>
-  <text x="244" y="404" font-size="10" fill="#777">FW: Windows Defender Firewall</text>
+  <use xlink:href="#router" x="330" y="303"/>
+  <text x="372" y="292" font-size="12.5" font-weight="bold" fill="#222">VMware NAT device</text>
+  <text x="372" y="307" font-size="11" fill="#444">192.168.182.2 = default gateway</text>
+  <text x="372" y="321" font-size="10.5" fill="#777">also DHCP (.254) and DNS proxy</text>
 
-  <rect x="424" y="316" width="175" height="104" rx="6" fill="#ffffff" stroke="#1f4e79"/>
-  <text x="436" y="337" font-size="13" font-weight="bold" fill="#1f4e79">WS01  .30</text>
-  <text x="436" y="356" font-size="11" fill="#333">Windows 10/11 client</text>
-  <text x="436" y="372" font-size="11" fill="#333">Domain joined, GPO tests</text>
-  <text x="436" y="404" font-size="10" fill="#777">FW: Windows Defender Firewall</text>
+  <use xlink:href="#switch" x="330" y="425"/>
+  <text x="404" y="420" font-size="12.5" font-weight="bold" fill="#222">VMnet8 virtual switch</text>
+  <text x="404" y="435" font-size="11" fill="#444">192.168.182.0/24</text>
 
-  <!-- row 2 -->
-  <rect x="40" y="434" width="175" height="104" rx="6" fill="#ffffff" stroke="#1f4e79"/>
-  <text x="52" y="455" font-size="13" font-weight="bold" fill="#1f4e79">OPS-LNX01  .40</text>
-  <text x="52" y="474" font-size="11" fill="#333">Ubuntu 24.04 LTS</text>
-  <text x="52" y="490" font-size="11" fill="#333">Ansible control node, nginx</text>
-  <text x="52" y="522" font-size="10" fill="#777">FW: ufw (off by default)</text>
+  <!-- devices -->
+  <use xlink:href="#server" x="90" y="545"/>
+  <text x="90" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">DC01</text>
+  <text x="90" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.182.10</text>
+  <text x="90" y="619" text-anchor="middle" font-size="10.5" fill="#444">AD DS + DNS</text>
+  <text x="90" y="633" text-anchor="middle" font-size="10" fill="#888">FW: Defender</text>
 
-  <rect x="232" y="434" width="175" height="104" rx="6" fill="#ffffff" stroke="#1f4e79"/>
-  <text x="244" y="455" font-size="13" font-weight="bold" fill="#1f4e79">OPS-LNX02  .41</text>
-  <text x="244" y="474" font-size="11" fill="#333">Ubuntu 24.04 LTS</text>
-  <text x="244" y="490" font-size="11" fill="#333">nginx, k3s (Kubernetes)</text>
-  <text x="244" y="522" font-size="10" fill="#777">FW: ufw (off by default)</text>
+  <use xlink:href="#server" x="210" y="545"/>
+  <text x="210" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">SPLUNK01</text>
+  <text x="210" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.182.20</text>
+  <text x="210" y="619" text-anchor="middle" font-size="10.5" fill="#444">Splunk :9997</text>
+  <text x="210" y="633" text-anchor="middle" font-size="10" fill="#888">FW: Defender</text>
 
-  <!-- traffic legend -->
-  <rect x="424" y="434" width="175" height="104" rx="6" fill="#eef2f7" stroke="#8a99ad"/>
-  <text x="436" y="452" font-size="12" font-weight="bold" fill="#222">Traffic in the lab</text>
-  <text x="436" y="468" font-size="10.5" fill="#333">DNS 53</text>
-  <text x="436" y="482" font-size="10.5" fill="#333">AD: Kerberos 88, LDAP 389</text>
-  <text x="436" y="496" font-size="10.5" fill="#333">SSH 22 (Ansible)</text>
-  <text x="436" y="510" font-size="10.5" fill="#333">HTTP 80 (nginx)</text>
-  <text x="436" y="524" font-size="10.5" fill="#333">Splunk forwarding 9997</text>
-  <text x="520" y="468" font-size="10.5" fill="#333">k3s 30080</text>
+  <use xlink:href="#pc" x="330" y="545"/>
+  <text x="330" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">WS01</text>
+  <text x="330" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.182.30</text>
+  <text x="330" y="619" text-anchor="middle" font-size="10.5" fill="#444">Windows client</text>
+  <text x="330" y="633" text-anchor="middle" font-size="10" fill="#888">FW: Defender</text>
 
-  <text x="40" y="566" font-size="11" fill="#444">All clients use DC01 for DNS. Logs go to SPLUNK01 on 9997.</text>
-  <text x="40" y="584" font-size="11" fill="#444">Two firewall layers: the NAT boundary, and a host firewall on each server.</text>
-  <text x="40" y="602" font-size="11" fill="#444">Every scenario breaks something on one host and restores it afterwards.</text>
+  <use xlink:href="#server" x="450" y="545"/>
+  <text x="450" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">OPS-LNX01</text>
+  <text x="450" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.182.40</text>
+  <text x="450" y="619" text-anchor="middle" font-size="10.5" fill="#444">Ansible, nginx</text>
+  <text x="450" y="633" text-anchor="middle" font-size="10" fill="#888">FW: ufw</text>
 
-  <!-- ============ Right: Mac with Multipass ============ -->
-  <rect x="640" y="192" width="300" height="420" rx="10" fill="#f7f9fc" stroke="#2e7d32" stroke-width="1.5"/>
-  <text x="656" y="216" font-size="15" font-weight="bold" fill="#2e7d32">Mac (Apple M5) – Multipass</text>
+  <use xlink:href="#server" x="570" y="545"/>
+  <text x="570" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">OPS-LNX02</text>
+  <text x="570" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.182.41</text>
+  <text x="570" y="619" text-anchor="middle" font-size="10.5" fill="#444">nginx, k3s</text>
+  <text x="570" y="633" text-anchor="middle" font-size="10" fill="#888">FW: ufw</text>
 
-  <rect x="660" y="228" width="260" height="54" rx="6" fill="#fff4e5" stroke="#c77700"/>
-  <text x="674" y="250" font-size="13" font-weight="bold" fill="#222">Multipass NAT 192.168.252.0/24</text>
-  <text x="674" y="270" font-size="11.5" fill="#444">Same idea as VMware NAT</text>
+  <text x="36" y="660" font-size="10.5" fill="#555">All lab hosts use DC01 for DNS. Logs go to SPLUNK01 on port 9997.</text>
 
-  <rect x="660" y="316" width="260" height="150" rx="6" fill="#ffffff" stroke="#2e7d32"/>
-  <text x="674" y="338" font-size="13" font-weight="bold" fill="#2e7d32">ops-lnx01  192.168.252.2</text>
-  <text x="674" y="358" font-size="11" fill="#333">Ubuntu 24.04 LTS (arm64), 2 GB RAM</text>
-  <text x="674" y="378" font-size="11" fill="#333">nginx on :80</text>
-  <text x="674" y="396" font-size="11" fill="#333">Ansible (manages itself)</text>
-  <text x="674" y="414" font-size="11" fill="#333">k3s: nginx pods, NodePort :30080</text>
-  <text x="674" y="450" font-size="10" fill="#777">FW: ufw (off by default)</text>
+  <!-- ================= right: Mac with Multipass ================= -->
+  <rect x="700" y="222" width="280" height="450" rx="10" fill="none" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="790" y="244" font-size="14" font-weight="bold" fill="#2e7d32">Mac – Multipass</text>
 
-  <text x="660" y="500" font-size="11" fill="#444">A fast second lab on the Mac. I used it</text>
-  <text x="660" y="518" font-size="11" fill="#444">for the Linux scenarios, Ansible, the</text>
-  <text x="660" y="536" font-size="11" fill="#444">log searches and k3s when the VMware</text>
-  <text x="660" y="554" font-size="11" fill="#444">VMs were too slow on my laptop.</text>
+  <use xlink:href="#firewall" x="760" y="300"/>
+  <text x="760" y="334" text-anchor="middle" font-size="11" fill="#444">NAT boundary</text>
+
+  <use xlink:href="#router" x="870" y="303"/>
+  <text x="860" y="392" text-anchor="end" font-size="12" font-weight="bold" fill="#222">Multipass NAT</text>
+  <text x="860" y="407" text-anchor="end" font-size="11" fill="#444">192.168.252.0/24</text>
+
+  <use xlink:href="#server" x="870" y="545"/>
+  <text x="870" y="590" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2e7d32">ops-lnx01</text>
+  <text x="870" y="605" text-anchor="middle" font-size="11" fill="#222">192.168.252.2</text>
+  <text x="870" y="619" text-anchor="middle" font-size="10.5" fill="#444">nginx :80, Ansible, k3s :30080</text>
+  <text x="870" y="633" text-anchor="middle" font-size="10" fill="#888">FW: ufw</text>
+  <text x="716" y="660" font-size="10.5" fill="#555">Used when the VMware VMs were too slow.</text>
+
+  <!-- ================= legend ================= -->
+  <text x="20" y="700" font-size="11" fill="#333"><tspan font-weight="bold">Ports: </tspan>DNS 53 · Kerberos 88 · LDAP 389 · SSH 22 (Ansible) · HTTP 80 (nginx) · Splunk forwarding 9997 · k3s NodePort 30080</text>
+  <text x="20" y="718" font-size="11" fill="#333"><tspan font-weight="bold">Firewalls: </tspan>two layers – the NAT boundary in front of each lab, and a host firewall on every server.</text>
 </svg>

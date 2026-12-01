@@ -20,7 +20,7 @@ Every exercise follows the same loop that a real 24/7 operations shift uses:
 
 The minimal architecture used in this lab is as follows:
 
-![Minimal architecture of the lab](docs/images/architecture.svg)
+![Network topology of the lab: internet, home router, NAT firewall and router, virtual switch, servers](docs/images/architecture.svg)
 
 | Layer | What it is | Job |
 |-------|------------|-----|
