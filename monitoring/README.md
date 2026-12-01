@@ -46,7 +46,7 @@ On the Linux server:
 
 ```bash
 sudo systemctl status SplunkForwarder --no-pager
-sudo /opt/splunkforwarder/bin/splunk list forward-server      # should show 192.168.100.20:9997 as active
+sudo /opt/splunkforwarder/bin/splunk list forward-server      # should show 192.168.182.20:9997 as active
 sudo /opt/splunkforwarder/bin/splunk list monitor             # should list syslog and auth.log
 sudo tail -n 50 /opt/splunkforwarder/var/log/splunk/splunkd.log | grep -iE 'error|warn|connect'
 logger -t ops-test "hello from $(hostname)"

@@ -70,8 +70,8 @@ ansible-playbook playbooks/nginx.yml -K --check --diff --limit ops-lnx02
 ansible-playbook playbooks/nginx.yml -K --limit ops-lnx02
 
 # 4. Verify by hand
-curl -I http://192.168.100.41/
-curl http://192.168.100.41/health
+curl -I http://192.168.182.41/
+curl http://192.168.182.41/health
 
 # 5. Run it again on the same host: expect changed=0 (idempotent)
 ansible-playbook playbooks/nginx.yml -K --limit ops-lnx02

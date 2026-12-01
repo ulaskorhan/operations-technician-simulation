@@ -3,15 +3,15 @@
 Run each exercise on the machines listed and paste the **real** output (shorten long output with `...`).
 Then write one line on what the output tells you. Reference: [README.md](README.md).
 
-Lab subnet in the examples: `192.168.100.0/24` (change to yours, see
+Lab subnet in the examples: `192.168.182.0/24` (change to yours, see
 [lab-setup.md](../docs/lab-setup.md#0-find-your-subnet)). VMware NAT gateway is usually `.2`.
 
 | Machine | Where |
 |---------|-------|
 | Mac | Host computer (outside the lab, real home network) |
-| WS01 | Windows VM, 192.168.100.30 |
-| DC01 | Windows Server VM, 192.168.100.10 (DNS for lab.local) |
-| OPS-LNX01 | Ubuntu VM, 192.168.100.40 |
+| WS01 | Windows VM, 192.168.182.30 |
+| DC01 | Windows Server VM, 192.168.182.10 (DNS for lab.local) |
+| OPS-LNX01 | Ubuntu VM, 192.168.182.40 |
 
 ---
 
@@ -38,7 +38,7 @@ What I noticed: TODO (for example: why the Mac and the VMs have different gatewa
 From WS01 and from OPS-LNX01, in this order:
 
 1. `ping <own gateway>`
-2. `ping 192.168.100.10` (DC01)
+2. `ping 192.168.182.10` (DC01)
 3. `ping 8.8.8.8`
 4. `ping google.com`
 5. `ping dc01.lab.local`
@@ -58,12 +58,12 @@ From WS01:
 nslookup dc01.lab.local
 nslookup google.com
 nslookup google.com 8.8.8.8
-nslookup 192.168.100.10
+nslookup 192.168.182.10
 nslookup -type=srv _ldap._tcp.dc._msdcs.lab.local
 nslookup doesnotexist.lab.local
 ```
 
-From OPS-LNX01: `dig dc01.lab.local @192.168.100.10`, `dig +short google.com`, `dig -x 192.168.100.10`
+From OPS-LNX01: `dig dc01.lab.local @192.168.182.10`, `dig +short google.com`, `dig -x 192.168.182.10`
 
 From the Mac: `nslookup dc01.lab.local` (expected to fail: why?)
 
@@ -110,7 +110,7 @@ TODO: paste output
 On WS01 (as administrator), add a test line to the hosts file, then compare:
 
 ```powershell
-Add-Content C:\Windows\System32\drivers\etc\hosts "192.168.100.40 hosts-test.lab.local"
+Add-Content C:\Windows\System32\drivers\etc\hosts "192.168.182.40 hosts-test.lab.local"
 nslookup hosts-test.lab.local
 Resolve-DnsName hosts-test.lab.local
 ping hosts-test.lab.local
@@ -127,7 +127,7 @@ Why did nslookup and Resolve-DnsName give different results? TODO
 ## Exercise 5 – tracert / traceroute
 
 - Mac: `traceroute 8.8.8.8`
-- WS01: `tracert -d 8.8.8.8`, `tracert 192.168.100.10`, `pathping -n 8.8.8.8` (takes a few minutes)
+- WS01: `tracert -d 8.8.8.8`, `tracert 192.168.182.10`, `pathping -n 8.8.8.8` (takes a few minutes)
 - OPS-LNX01: `tracepath 8.8.8.8` (or `sudo apt install traceroute`, then `traceroute 8.8.8.8`)
 
 Mac (home network, 2026-11-21; my ISP gateway address is masked, stopped with Ctrl+C at hop 6):
@@ -167,14 +167,14 @@ TODO: paste output
 WS01:
 
 ```powershell
-Test-NetConnection 192.168.100.20 -Port 9997    # Splunk receiving
-Test-NetConnection 192.168.100.40 -Port 80      # nginx on OPS-LNX01
-Test-NetConnection 192.168.100.40 -Port 22      # SSH
-Test-NetConnection 192.168.100.40 -Port 8080    # nothing listens here
+Test-NetConnection 192.168.182.20 -Port 9997    # Splunk receiving
+Test-NetConnection 192.168.182.40 -Port 80      # nginx on OPS-LNX01
+Test-NetConnection 192.168.182.40 -Port 22      # SSH
+Test-NetConnection 192.168.182.40 -Port 8080    # nothing listens here
 ```
 
-OPS-LNX01: `sudo ss -tulpn`, `nc -zv 192.168.100.20 9997`
-Mac: `nc -zv 192.168.100.40 22` (works only if the Mac can reach the VMware NAT network)
+OPS-LNX01: `sudo ss -tulpn`, `nc -zv 192.168.182.20 9997`
+Mac: `nc -zv 192.168.182.40 22` (works only if the Mac can reach the VMware NAT network)
 
 ```text
 TODO: paste output

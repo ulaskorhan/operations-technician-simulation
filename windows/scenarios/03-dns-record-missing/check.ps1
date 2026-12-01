@@ -5,8 +5,8 @@
 [CmdletBinding()]
 param(
     [string]$Name = 'intranet.lab.local',
-    # DC01. TODO: change 192.168.100 to your lab subnet.
-    [string]$DnsServer = '192.168.100.10'
+    # DC01.
+    [string]$DnsServer = '192.168.182.10'
 )
 
 # -DnsOnly skips the hosts file and NetBIOS, so we test the DNS server itself.

@@ -177,13 +177,13 @@ renice +10 -p PID              # lower priority
 ip -br addr                    # addresses, short format
 ip route                       # routing table, default gateway
 ip -br link                    # interfaces up/down
-ping -c 3 192.168.100.10
+ping -c 3 192.168.182.10
 ss -tlnp                       # listening TCP ports and which process (needs sudo for -p)
 ss -tnp state established
 curl -I http://localhost       # HTTP headers only
 dig dc01.lab.local             # full answer
 dig +short ubuntu.com
-dig @192.168.100.10 lab.local SOA   # ask a specific server
+dig @192.168.182.10 lab.local SOA   # ask a specific server
 resolvectl status              # which DNS server each interface uses
 ls -l /etc/resolv.conf         # should be a symlink to the systemd-resolved stub
 cat /etc/hosts

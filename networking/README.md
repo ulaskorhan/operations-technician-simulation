@@ -47,7 +47,7 @@ step 6 exists.
 
 | Output | Meaning |
 |--------|---------|
-| `Reply from 192.168.100.10: bytes=32 time<1ms TTL=128` | Reachable. TTL 128 usually means Windows, 64 usually Linux/macOS |
+| `Reply from 192.168.182.10: bytes=32 time<1ms TTL=128` | Reachable. TTL 128 usually means Windows, 64 usually Linux/macOS |
 | `Request timed out` | No reply came back: host down, ICMP blocked by a firewall, or the return path is broken |
 | `Destination host unreachable` | A router (or your own machine) says there is no route, or ARP got no answer on the local subnet |
 | `Ping request could not find host` / `cannot resolve` | DNS failed. The network may be fine: try the IP |
@@ -56,12 +56,12 @@ step 6 exists.
 ### nslookup
 
 ```text
-nslookup intranet.lab.local 192.168.100.10
+nslookup intranet.lab.local 192.168.182.10
 Server:   dc01.lab.local          <- which DNS server answered
-Address:  192.168.100.10
+Address:  192.168.182.10
 
 Name:     intranet.lab.local      <- the answer
-Address:  192.168.100.50
+Address:  192.168.182.50
 ```
 
 | Output | Meaning |
@@ -76,7 +76,7 @@ Useful forms:
 ```text
 nslookup <name>                     # use my configured DNS server
 nslookup <name> 8.8.8.8             # ask a specific server
-nslookup 192.168.100.10             # reverse lookup (PTR): IP to name
+nslookup 192.168.182.10             # reverse lookup (PTR): IP to name
 nslookup -type=mx gmail.com         # mail servers
 nslookup -type=srv _ldap._tcp.dc._msdcs.lab.local   # which domain controllers exist (AD depends on this)
 ```
@@ -89,9 +89,9 @@ local DNS cache. Applications do not. If `nslookup` is right but the app is wron
 ### dig (Linux/macOS)
 
 ```text
-dig intranet.lab.local @192.168.100.10        # ask DC01 directly
+dig intranet.lab.local @192.168.182.10        # ask DC01 directly
 dig +short google.com                          # just the IP
-dig -x 192.168.100.10                          # reverse lookup
+dig -x 192.168.182.10                          # reverse lookup
 ```
 
 Look at `status:` in the header: `NOERROR` = fine, `NXDOMAIN` = name does not exist,
@@ -101,7 +101,7 @@ Look at `status:` in the header: `NOERROR` = fine, `NXDOMAIN` = name does not ex
 
 ```text
 tracert 8.8.8.8
-  1    <1 ms    <1 ms    <1 ms  192.168.100.2     <- hop 1 is your gateway
+  1    <1 ms    <1 ms    <1 ms  192.168.182.2     <- hop 1 is your gateway
   2     5 ms     4 ms     5 ms  10.0.0.1
   3     *        *        *     Request timed out.
   4    12 ms    11 ms    12 ms  8.8.8.8          <- reached the target

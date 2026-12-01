@@ -49,7 +49,7 @@ kubectl -n ops-lab rollout status deployment/web
 curl -I http://localhost:30080/
 ```
 
-From WS01 or the Windows PC: `http://192.168.100.41:30080/`.
+From WS01 or the Windows PC: `http://192.168.182.41:30080/`.
 
 ## 3. Scale up and down
 

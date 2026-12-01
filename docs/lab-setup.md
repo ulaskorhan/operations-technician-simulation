@@ -5,24 +5,23 @@ DC01, SPLUNK01 and WS01 already exist and are not covered here.
 
 | Host | IP | Role |
 |------|----|------|
-| OPS-LNX01 | 192.168.100.40 | Ansible control node, nginx |
-| OPS-LNX02 | 192.168.100.41 | Managed node, nginx, k3s |
+| OPS-LNX01 | 192.168.182.40 | Ansible control node, nginx |
+| OPS-LNX02 | 192.168.182.41 | Managed node, nginx, k3s |
 
 ## 0. Find your subnet
 
-The repo uses `192.168.100` as a placeholder subnet. Find the real one first:
+My lab uses the VMnet8 subnet `192.168.182.0/24` with the gateway `192.168.182.2`
+(from `ipconfig /all` on a lab VM), and the repo uses these addresses. If yours is different, find it first:
 
 1. In VMware Workstation: **Edit → Virtual Network Editor → VMnet8 (NAT)**. Note the subnet (for example `192.168.159.0`).
 2. Click **NAT Settings** and note the gateway (usually `.2`).
 3. On DC01, run `ipconfig` and check that it really is `.10`.
 
-Replace the placeholder everywhere in the repo (run this from the repo root on Linux):
+Then replace the subnet everywhere in the repo (run this from the repo root on Linux):
 
 ```bash
-grep -rl '192\.168\.100\.' . --exclude-dir=.git | xargs sed -i 's/192\.168\.100\./192.168.159./g'
+grep -rl '192\.168\.182\.' . --exclude-dir=.git | xargs sed -i 's/192\.168\.182\./192.168.159./g'
 ```
-
-> TODO: my real subnet is `__________` and my gateway is `__________`.
 
 ## 1. Create the VMs
 
@@ -80,14 +79,14 @@ network:
     ens33:
       dhcp4: false
       addresses:
-        - 192.168.100.40/24
+        - 192.168.182.40/24
       routes:
         - to: default
-          via: 192.168.100.2
+          via: 192.168.182.2
       nameservers:
         addresses:
-          - 192.168.100.10    # DC01 – resolves lab.local
-          - 192.168.100.2     # VMware NAT DNS as a fallback
+          - 192.168.182.10    # DC01 – resolves lab.local
+          - 192.168.182.2     # VMware NAT DNS as a fallback
         search:
           - lab.local
 ```
@@ -98,7 +97,7 @@ Apply and test:
 sudo chmod 600 /etc/netplan/50-cloud-init.yaml
 sudo netplan try          # press Enter to accept within 120 s, otherwise it rolls back
 ip -br addr
-ping -c 2 192.168.100.10
+ping -c 2 192.168.182.10
 dig +short dc01.lab.local
 ping -c 2 ubuntu.com
 ```
@@ -113,8 +112,8 @@ hostnamectl
 Add both servers to `/etc/hosts` on both machines (so they work even if DNS is broken in scenario 08):
 
 ```text
-192.168.100.40  ops-lnx01.lab.local  ops-lnx01
-192.168.100.41  ops-lnx02.lab.local  ops-lnx02
+192.168.182.40  ops-lnx01.lab.local  ops-lnx01
+192.168.182.41  ops-lnx02.lab.local  ops-lnx02
 ```
 
 Optional: add A records for both servers in DNS on DC01 (DNS Manager → `lab.local` → New Host).
@@ -133,7 +132,7 @@ From your Windows PC (PowerShell), you can do the same so you can log in to both
 
 ```powershell
 ssh-keygen -t ed25519
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh ulas@192.168.100.40 "cat >> ~/.ssh/authorized_keys"
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh ulas@192.168.182.40 "cat >> ~/.ssh/authorized_keys"
 ```
 
 Once key login works, turn off password login on both servers:

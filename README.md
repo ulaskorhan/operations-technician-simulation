@@ -37,13 +37,11 @@ This is the design of the lab. What has actually been built and run so far is re
 [lab journal](docs/lab-journal.md): in November 2026 the Linux scenarios, Ansible, the log searches and
 k3s ran on `ops-lnx01` in Multipass on my Mac, because the VMware VMs were too slow on my laptop.
 
-## Lab topology
+## Hosts and traffic flows
 
-All machines run in VMware Workstation on one Windows PC, on the NAT network (VMnet8).
-
-> **TODO:** the IP addresses below use `192.168.100.x` as a placeholder.
-> Replace `192.168.100` with the real VMnet8 subnet before running anything
-> (see [docs/lab-setup.md](docs/lab-setup.md#0-find-your-subnet)).
+The main lab: five VMs in VMware Workstation on one Windows PC, on the NAT network VMnet8
+(`192.168.182.0/24`, see [docs/lab-setup.md](docs/lab-setup.md#0-find-your-subnet) to use another
+subnet). The diagram shows which machine talks to which, and why.
 
 ```mermaid
 flowchart LR
@@ -67,11 +65,12 @@ flowchart LR
 
 | Host | OS | Role | IP |
 |------|----|------|----|
-| DC01 | Windows Server 2022 | Domain controller and DNS for `lab.local` | .10 |
-| SPLUNK01 | Windows Server 2022 | Splunk Enterprise, receives on TCP 9997, indexes `wineventlog`, `sysmon`, `linux` | .20 |
-| WS01 | Windows 10/11 | Domain-joined client, GPO testing | .30 |
-| OPS-LNX01 | Ubuntu Server 24.04 LTS | Ansible control node, nginx, Linux scenarios | .40 |
-| OPS-LNX02 | Ubuntu Server 24.04 LTS | Managed node, nginx, k3s (Kubernetes) | .41 |
+| DC01 | Windows Server 2022 | Domain controller and DNS for `lab.local` | 192.168.182.10 |
+| SPLUNK01 | Windows Server 2022 | Splunk Enterprise, receives on TCP 9997, indexes `wineventlog`, `sysmon`, `linux` | 192.168.182.20 |
+| WS01 | Windows 10/11 | Domain-joined client, GPO testing | 192.168.182.30 |
+| OPS-LNX01 | Ubuntu Server 24.04 LTS | Ansible control node, nginx, Linux scenarios | 192.168.182.40 |
+| OPS-LNX02 | Ubuntu Server 24.04 LTS | Managed node, nginx, k3s (Kubernetes) | 192.168.182.41 |
+| ops-lnx01 (Mac) | Ubuntu Server 24.04 LTS in Multipass | Second lab: Linux scenarios, Ansible, log searches, k3s | 192.168.252.2 |
 
 ## Repository layout
 

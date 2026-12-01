@@ -20,7 +20,7 @@ index=linux sourcetype=linux_secure ("Failed password" OR "Invalid user")
   between `from` and `port`, so IPv6 addresses such as `::1` match too (an IPv4-only pattern missed them,
   see My results).
 - `stats ... BY src_ip` gives one row per attacker IP.
-- Test: from WS01, try `ssh wronguser@192.168.100.40` six times (with password login disabled you get "Invalid user" lines).
+- Test: from WS01, try `ssh wronguser@192.168.182.40` six times (with password login disabled you get "Invalid user" lines).
 
 ### 2. SSH key refused because of bad permissions (scenario 06)
 

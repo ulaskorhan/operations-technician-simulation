@@ -1,7 +1,7 @@
 ---
 # A Service gives the pods one stable address and spreads traffic across them.
 # NodePort opens the same port on the node, so it can be reached from the lab network:
-#   curl http://192.168.100.41:30080/
+#   curl http://192.168.182.41:30080/
 apiVersion: v1
 kind: Service
 metadata:

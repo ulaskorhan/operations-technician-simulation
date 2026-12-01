@@ -4,8 +4,8 @@
 #>
 [CmdletBinding()]
 param(
-    # Default target: OPS-LNX02, which runs nginx. TODO: change 192.168.100 to your lab subnet.
-    [string]$DefaultIPv4 = '192.168.100.41'
+    # Default target: OPS-LNX02, which runs nginx.
+    [string]$DefaultIPv4 = '192.168.182.41'
 )
 
 $ErrorActionPreference = 'Stop'
