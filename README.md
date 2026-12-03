@@ -16,6 +16,10 @@ Every exercise follows the same loop that a real 24/7 operations shift uses:
 > Results, findings and lessons learned are written by me after I run each exercise.
 > Anything marked `TODO` has not been done yet.
 
+> **Work in progress: Ops Casebook.** I am building a small website that turns the cases in this lab
+> into tickets you can open and work through step by step, with the real commands and output.
+> The repository (`ops-casebook`) is private while I build it and will be public when it is ready.
+
 ## Minimal architecture
 
 The minimal architecture used in this lab is as follows:
