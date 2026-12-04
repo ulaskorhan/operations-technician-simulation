@@ -1,5 +1,12 @@
 # Operations Technician Simulation
 
+> [!NOTE]
+> **Coming soon: Ops Casebook, an interactive website for this lab.**
+> Every incident in this repository will also be presented as a ticket you can open and work through
+> step by step: a clickable map of the lab network, then the real commands, the real output,
+> short questions, and the root cause, fix and verification.
+> The site is being built now and its address is not public yet. The link will be added here when it goes live.
+
 A hands-on lab where I practise the daily work of an Operations Center technician:
 handling events, incidents and changes on Windows and Linux servers, troubleshooting,
 scripting, automation with Ansible, log monitoring with Splunk and a first look at Kubernetes.
@@ -15,10 +22,6 @@ Every exercise follows the same loop that a real 24/7 operations shift uses:
 > **Status:** the structure, scripts and templates are in place.
 > Results, findings and lessons learned are written by me after I run each exercise.
 > Anything marked `TODO` has not been done yet.
-
-> **Work in progress: Ops Casebook.** I am building a small website that turns the cases in this lab
-> into tickets you can open and work through step by step, with the real commands and output.
-> The repository (`ops-casebook`) is private while I build it and will be public when it is ready.
 
 ## Minimal architecture
 
