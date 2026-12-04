@@ -1,11 +1,6 @@
 # Operations Technician Simulation
 
-> [!NOTE]
-> **Coming soon: Ops Casebook, an interactive website for this lab.**
-> Every incident in this repository will also be presented as a ticket you can open and work through
-> step by step: a clickable map of the lab network, then the real commands, the real output,
-> short questions, and the root cause, fix and verification.
-> The site is being built now and its address is not public yet. The link will be added here when it goes live.
+> **Note:** an interactive website that shows these cases is under construction.
 
 A hands-on lab where I practise the daily work of an Operations Center technician:
 handling events, incidents and changes on Windows and Linux servers, troubleshooting,
